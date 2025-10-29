@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Utkarsha Bisen | Portfolio</title>
+  <style>
+    * { margin:0; padding:0; box-sizing:border-box; font-family:'Poppins', sans-serif; scroll-behavior:smooth; }
+    body {
+      background: linear-gradient(135deg, #1a1a2e, #16213e, #0f3460);
+      color:#fff; transition:0.3s;
+    }
+    header {
+      display:flex; justify-content:space-between; align-items:center;
+      padding:20px 50px; background:rgba(255,255,255,0.05); backdrop-filter:blur(5px);
+    }
+    header h1 { color:#a29bfe; }
+    header nav a { color:#dcdde1; margin:0 15px; text-decoration:none; font-weight:500; }
+    header nav a:hover { color:#7bed9f; }
+
+    #modeToggle {
+      background:none; border:none; color:#fff; font-size:20px; cursor:pointer;
+    }
+
+    .intro {
+      text-align:center; margin-top:100px;
+    }
+    #intro {
+      font-size:1.3rem; width:80%; margin:20px auto; color:#c7ecee;
+    }
+    h2.section-title {
+      text-align:center; margin:60px 0 30px; color:#81ecec;
+      text-transform:uppercase; letter-spacing:1px;
+    }
+
+    .projects, .skills, .contact {
+      display:flex; flex-wrap:wrap; justify-content:center; gap:30px;
+      padding:0 40px;
+    }
+    .card {
+      background:rgba(255,255,255,0.08); border-radius:20px;
+      width:300px; padding:20px; text-align:center; transition:0.3s;
+    }
+    .card:hover { transform:translateY(-5px); background:rgba(255,255,255,0.15); }
+    .card h3 { color:#74b9ff; margin-bottom:10px; }
+
+    /* Orbit animation for skills */
+    .orbit {
+      position:relative; width:250px; height:250px; border-radius:50%;
+      animation:rotate 20s linear infinite; margin:auto;
+    }
+    .orbit span {
+      position:absolute; left:50%; top:50%; transform-origin:-100px;
+      font-weight:bold; color:#a29bfe;
+    }
+    @keyframes rotate {
+      from { transform:rotate(0deg); }
+      to { transform:rotate(360deg); }
+    }
+    .orbit span:nth-child(1){ transform:rotate(0deg) translateX(100px); }
+    .orbit span:nth-child(2){ transform:rotate(60deg) translateX(100px); }
+    .orbit span:nth-child(3){ transform:rotate(120deg) translateX(100px); }
+    .orbit span:nth-child(4){ transform:rotate(180deg) translateX(100px); }
+    .orbit span:nth-child(5){ transform:rotate(240deg) translateX(100px); }
+    .orbit span:nth-child(6){ transform:rotate(300deg) translateX(100px); }
+
+    footer {
+      text-align:center; padding:20px; margin-top:50px;
+      background:rgba(255,255,255,0.08);
+    }
+    .dark { background:#0d0d1a; color:#fff; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Utkarsha Bisen</h1>
+    <nav>
+      <a href="#about">About</a>
+      <a href="#projects">Projects</a>
+      <a href="#skills">Skills</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <button id="modeToggle">🌙</button>
+  </header>
+
+  <section class="intro" id="about">
+    <h2>Welcome!</h2>
+    <h3 id="intro"></h3>
+  </section>
+
+  <h2 class="section-title" id="projects">My Projects</h2>
+  <section class="projects">
+    <div class="card">
+      <h3>🚗 Smart Water-Storing Vehicle</h3>
+      <p>An Arduino-based floodwater-suction system designed to mitigate urban flooding.</p>
+    </div>
+    <div class="card">
+      <h3>🤖 Bluetooth Controlled Car</h3>
+      <p>Bluetooth car using Arduino Uno, HC-05, and L293D motor driver with custom mobile control.</p>
+    </div>
+    <div class="card">
+      <h3>🌞 Aurora Lux</h3>
+      <p>Futuristic solar-electric luxury car concept with self-adjusting solar wings and nano solar paint.</p>
+    </div>
+    <div class="card">
+      <h3>💧 Roadside Air Purifier</h3>
+      <p>IoT-based air purifier prototype for highways to improve air quality and reduce pollution.</p>
+    </div>
+    <div class="card">
+      <h3>🌐 Satkarma NGO Website</h3>
+      <p>Donation platform with NGO listings and email notifications for donation entries.</p>
+    </div>
+  </section>
+
+  <h2 class="section-title" id="skills">My Skills</h2>
+  <div class="skills">
+    <div class="orbit">
+      <span>HTML</span>
+      <span>CSS</span>
+      <span>JavaScript</span>
+      <span>Arduino</span>
+      <span>Verilog</span>
+      <span>MATLAB</span>
+    </div>
+  </div>
+
+  <h2 class="section-title" id="contact">Contact</h2>
+  <section class="contact">
+    <div class="card">
+      <h3>Get in Touch</h3>
+      <p>Email: utkarsha.bisen23@pccoepune.org</p>
+      <p>Branch: Electronics & Telecommunication Engineering (B)</p>
+      <p>PRN: 123B1E017</p>
+    </div>
+  </section>
+
+  <footer>
+    <p>Designed & Hosted on GitHub Pages using Cloud Computing (SaaS + PaaS)</p>
+    <p>© 2025 Utkarsha Bisen</p>
+  </footer>
+
+  <script>
+    // AI Typing intro
+    const text = "Hi, I'm Utkarsha — an Electronics & Telecommunication Engineer passionate about innovation, embedded systems, and cloud-powered projects.";
+    let i = 0;
+    function type() {
+      if (i < text.length) {
+        document.getElementById("intro").innerHTML += text.charAt(i);
+        i++;
+        setTimeout(type, 40);
+      }
+    }
+    window.onload = type;
+
+    // Dark/Light mode toggle
+    const btn = document.getElementById("modeToggle");
+    btn.onclick = () => {
+      document.body.classList.toggle("dark");
+      btn.textContent = document.body.classList.contains("dark") ? "☀️" : "🌙";
+    };
+  </script>
+</body>
+</html>
